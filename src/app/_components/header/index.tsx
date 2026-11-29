@@ -54,14 +54,14 @@ export function Header() {
   return (
     <header className="border-border bg-surface-primary sticky top-0 left-0 z-100 flex w-full flex-col border-b">
       <div className="bg-surface-primary flex h-(--header-height)">
-        <div className="grid-cols-header container mx-auto grid w-full place-items-center content-center items-center px-6 *:first:justify-self-start">
+        <div className="grid-cols-header container mx-auto grid w-full place-items-center content-center items-center px-3 *:first:justify-self-start min-[360px]:px-4 sm:px-6">
           <ButtonLink
             unstyled
             aria-label="Bannerly home"
             className="flex items-center ring-offset-2"
             href="/"
           >
-            <HorizontalLogo className="text-accent-500 h-8 w-auto" />
+            <HorizontalLogo className="text-accent-500 h-5 w-auto min-[360px]:h-6 sm:h-8" />
           </ButtonLink>
           <DesktopMenu {...header} />
           <MobileMenu {...header} />

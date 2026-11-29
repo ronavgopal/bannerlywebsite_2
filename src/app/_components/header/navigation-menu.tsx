@@ -173,13 +173,26 @@ export function MobileMenu({ navbar, rightCtas }: HeaderFragment) {
 
   return (
     <>
-      <button
-        aria-label="Toggle Menu"
-        className="border-border bg-surface-secondary dark:border-dark-border dark:bg-dark-surface-secondary col-start-3 flex items-center justify-center gap-2 justify-self-end rounded-sm border p-2 lg:hidden lg:h-7"
-        onPointerDown={handleToggle}
-      >
-        <HamburgerMenuIcon className="size-4" />
-      </button>
+      <div className="col-start-3 flex items-center gap-1 justify-self-end min-[360px]:gap-1.5 lg:hidden">
+        {rightCtas.items.map((cta) => (
+          <ButtonLink
+            key={cta._id}
+            className="px-2.5! whitespace-nowrap"
+            href={cta.href}
+            intent={cta.type}
+            size="md"
+          >
+            {cta.label}
+          </ButtonLink>
+        ))}
+        <button
+          aria-label="Toggle Menu"
+          className="border-border bg-surface-secondary dark:border-dark-border dark:bg-dark-surface-secondary flex items-center justify-center rounded-sm border p-2"
+          onPointerDown={handleToggle}
+        >
+          <HamburgerMenuIcon className="size-4" />
+        </button>
+      </div>
       <div className="block lg:hidden">
         {isOn ? (
           <div className="bg-surface-primary dark:bg-dark-surface-primary fixed top-[calc(var(--header-height)+1px)] left-0 z-10 h-auto w-full">
@@ -206,15 +219,6 @@ export function MobileMenu({ navbar, rightCtas }: HeaderFragment) {
                   ),
                 )}
               </nav>
-              <div className="flex items-center justify-start gap-2">
-                {rightCtas.items.map((cta) => {
-                  return (
-                    <ButtonLink key={cta._id} href={cta.href} intent={cta.type} size="lg">
-                      {cta.label}
-                    </ButtonLink>
-                  );
-                })}
-              </div>
             </div>
           </div>
         ) : null}
