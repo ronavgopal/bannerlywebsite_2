@@ -12,6 +12,12 @@ import {
   StarIcon,
 } from "@radix-ui/react-icons";
 
+import ig1 from "./instagram/1-bannerly.webp";
+import ig2 from "./instagram/2-steps-together.webp";
+import ig3 from "./instagram/3-smile360-chicago.webp";
+import ig4 from "./instagram/4-henry-randall.webp";
+import ig5 from "./instagram/5-fruithunters.webp";
+import ig6 from "./instagram/6-bloomteam.webp";
 import akshithaPhoto from "./akshitha.jpg";
 import justinPhoto from "./justin.jpg";
 import ronavPhoto from "./ronav.jpg";
@@ -88,7 +94,14 @@ function HomePage() {
       <Stats note={pilotNote} stats={pilotStats} tag="Impact" title="Our pilot at a glance" />
       <InstagramFeed
         handle="bannerlyorg"
-        posts={["DdZ1W9MiSPb", "DcgqF54Rh--", "DcMb0lAJzs_"]}
+        posts={[
+          { image: ig1, alt: "Bannerly post: A new home for every cause" },
+          { image: ig2, alt: "Steps Together post thanking Ronav Gopal for their new website" },
+          { image: ig3, alt: "Smile360 Chicago website launch: A brighter smile online" },
+          { image: ig4, alt: "Video testimonial from Henry Randall" },
+          { image: ig5, alt: "FruitHunters.com website launch" },
+          { image: ig6, alt: "Bloom services: What your brand needs" },
+        ]}
         subtitle="Our latest posts on Instagram."
         tag="What we make"
         title="Content that helps causes get seen"

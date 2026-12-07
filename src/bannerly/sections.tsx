@@ -663,40 +663,61 @@ export function InstagramFeed({
   title: string;
   subtitle?: string;
   handle: string;
-  /** Post shortcodes, newest first: the part after /p/ or /reel/ in the post's link. */
-  posts: string[];
+  /** Cover images of the posts to show, newest first. Every tile links to the profile. */
+  posts: { image: StaticImageData; alt: string }[];
 }) {
+  const profileUrl = `https://www.instagram.com/${handle}/`;
   return (
     <Section>
       <Heading subtitle={subtitle} tag={tag}>
         <h2>{title}</h2>
       </Heading>
-      <ul className="grid w-full grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
-        {posts.map((code) => (
-          <li
-            key={code}
-            className="border-border bg-surface-primary overflow-hidden rounded-xl border"
-          >
-            <iframe
-              className="block h-[560px] w-full border-0"
-              loading="lazy"
-              scrolling="no"
-              src={`https://www.instagram.com/p/${code}/embed`}
-              title={`Instagram post by @${handle}`}
-            />
+      <ul className="grid w-full max-w-4xl grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-3">
+        {posts.map((post) => (
+          <li key={post.image.src}>
+            <a
+              aria-label={`${post.alt} (opens @${handle} on Instagram)`}
+              className="group focus-visible:outline-accent-500 relative block aspect-square overflow-hidden rounded-lg"
+              href={profileUrl}
+              rel="noreferrer"
+              target="_blank"
+            >
+              <Image
+                alt={post.alt}
+                className="size-full object-cover transition-transform duration-300 group-hover:scale-105"
+                placeholder="blur"
+                sizes="(min-width: 1024px) 300px, 50vw"
+                src={post.image}
+              />
+              <span className="bg-accent-500/0 group-hover:bg-accent-500/30 absolute inset-0 transition-colors" />
+              <InstagramGlyph className="absolute top-2 right-2 size-5 text-white drop-shadow" />
+            </a>
           </li>
         ))}
       </ul>
-      <ButtonLink
-        href={`https://www.instagram.com/${handle}/`}
-        intent="secondary"
-        rel="noreferrer"
-        size="lg"
-        target="_blank"
-      >
+      <ButtonLink href={profileUrl} intent="secondary" rel="noreferrer" size="lg" target="_blank">
         Follow @{handle} on Instagram
       </ButtonLink>
     </Section>
+  );
+}
+
+function InstagramGlyph({ className }: { className?: string }) {
+  return (
+    <svg
+      aria-hidden
+      className={className}
+      fill="none"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth="2"
+      viewBox="0 0 24 24"
+    >
+      <rect height="18" rx="5" width="18" x="3" y="3" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.5" cy="6.5" fill="currentColor" r="0.5" />
+    </svg>
   );
 }
 
