@@ -32,6 +32,7 @@ export const navLinks = [
   { label: "Our Work", href: "/our-work" },
   { label: "About", href: "/about" },
   { label: "Blog", href: "/blog" },
+  { label: "Newsletter", href: "/newsletter" },
 ];
 
 /** Our GoFundMe campaign. */

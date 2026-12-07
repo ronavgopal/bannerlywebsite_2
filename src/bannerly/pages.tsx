@@ -17,6 +17,7 @@ import justinPhoto from "./justin.jpg";
 import ronavPhoto from "./ronav.jpg";
 import vandanaPhoto from "./vandana.jpg";
 import { donateHref } from "./config";
+import { issues, NewsletterArchive } from "./newsletter";
 import {
   Callout,
   Checklist,
@@ -850,4 +851,20 @@ export const pages: Record<
     description: "Support free marketing for nonprofits as a donor, sponsor or in-kind partner.",
     Component: DonatePage,
   },
+  "/newsletter": {
+    title: "Newsletter",
+    description:
+      "Bannerly's monthly newsletter: news, nonprofits we've helped and social media tips.",
+    Component: NewsletterArchive,
+  },
+  ...Object.fromEntries(
+    issues.map((issue) => [
+      `/newsletter/${issue.slug}`,
+      {
+        title: `Issue ${issue.number}: ${issue.title}`,
+        description: issue.summary,
+        Component: issue.Component,
+      },
+    ]),
+  ),
 };
