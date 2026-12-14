@@ -19,7 +19,9 @@ export function Footer() {
             <Link aria-label="Bannerly home" href="/">
               <HorizontalLogo className="text-accent-500 h-9 w-auto" />
             </Link>
-            <p className="text-text-tertiary">{site.tagline}.</p>
+            <p className="text-text-tertiary">
+              {site.tagline}. A New Jersey nonprofit organization.
+            </p>
           </div>
           <nav aria-label="Footer" className="grid grid-cols-2 gap-x-10 gap-y-3 sm:grid-cols-3">
             {footerLinks.map(({ label, href }) => (
@@ -35,7 +37,10 @@ export function Footer() {
           </nav>
         </div>
         <div className="border-border text-text-tertiary flex flex-col gap-4 border-t pt-6 text-sm sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} Bannerly. All rights reserved.</p>
+          <p>
+            © {new Date().getFullYear()} Bannerly, a New Jersey nonprofit organization. All rights
+            reserved.
+          </p>
           <ul className="flex flex-wrap items-center gap-x-5 gap-y-2">
             {site.contactEmail ? (
               <li>

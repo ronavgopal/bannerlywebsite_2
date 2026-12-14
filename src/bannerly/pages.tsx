@@ -65,7 +65,7 @@ function HomePage() {
           { label: "Get Volunteer Marketing", href: "/for-nonprofits" },
           { label: "Volunteer", href: "/volunteer", intent: "secondary" },
         ]}
-        subtitle="Bannerly pairs small nonprofits with student volunteer designers and marketers to create social media and web content that reaches the people they serve, at no cost."
+        subtitle="Bannerly, a New Jersey nonprofit organization, pairs small nonprofits with student volunteer designers and marketers to create social media and web content that reaches the people they serve, at no cost."
         tag="Free digital marketing and social media posts for nonprofits"
         title="Every cause deserves a banner"
       />
