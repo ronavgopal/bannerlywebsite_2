@@ -65,7 +65,7 @@ function HomePage() {
           { label: "Get Volunteer Marketing", href: "/for-nonprofits" },
           { label: "Volunteer", href: "/volunteer", intent: "secondary" },
         ]}
-        subtitle="Bannerly, a New Jersey nonprofit organization, pairs small nonprofits with student volunteer designers and marketers to create social media and web content that reaches the people they serve, at no cost."
+        subtitle="Bannerly, a New Jersey 501(c)(3) nonprofit organization, pairs small nonprofits with student volunteer designers and marketers to create social media and web content that reaches the people they serve, at no cost."
         tag="Free digital marketing and social media posts for nonprofits"
         title="Every cause deserves a banner"
       />
@@ -775,7 +775,7 @@ function DonatePage() {
           {
             question: "Is my donation tax-deductible?",
             answer:
-              "Bannerly is setting up as a 501(c)(3) nonprofit. We'll confirm here once our status is approved.",
+              "Yes. Bannerly is a 501(c)(3) nonprofit organization, so donations made to our organization are tax-deductible.",
           },
           {
             question: "How are sponsors recognized?",

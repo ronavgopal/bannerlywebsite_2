@@ -20,7 +20,7 @@ export function Footer() {
               <HorizontalLogo className="text-accent-500 h-9 w-auto" />
             </Link>
             <p className="text-text-tertiary">
-              {site.tagline}. A New Jersey nonprofit organization.
+              {site.tagline}. A New Jersey 501(c)(3) nonprofit organization.
             </p>
           </div>
           <nav aria-label="Footer" className="grid grid-cols-2 gap-x-10 gap-y-3 sm:grid-cols-3">
@@ -38,8 +38,8 @@ export function Footer() {
         </div>
         <div className="border-border text-text-tertiary flex flex-col gap-4 border-t pt-6 text-sm sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {new Date().getFullYear()} Bannerly, a New Jersey nonprofit organization. All rights
-            reserved.
+            © {new Date().getFullYear()} Bannerly, a New Jersey 501(c)(3) nonprofit organization.
+            All rights reserved.
           </p>
           <ul className="flex flex-wrap items-center gap-x-5 gap-y-2">
             {site.contactEmail ? (
