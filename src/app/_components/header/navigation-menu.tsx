@@ -146,9 +146,8 @@ function NavigationMenuLinkWithMenu({ _title, href, sublinks }: HeaderLiksFragme
   );
 }
 
-/** A soft green on hover for the Donate button. */
-const donateHover =
-  "transition-[background-color,border-color,color,box-shadow] duration-200 ease-out hover:bg-[#E4F2E3]! hover:border-[#9CCB9F]! hover:text-[#1F5B2C]! hover:shadow-[0_0_0_3px_rgba(76,160,92,0.16)]";
+/** The Donate button's moving green glow (styles in globals.css). */
+const donateHover = "donate-glow";
 
 export function DesktopMenu({ navbar, rightCtas }: HeaderFragment) {
   return (

@@ -109,3 +109,88 @@
   --grayscale-rgb-950: 27, 20, 17;
   --text-on-accent: #F4EEDA;
 }
+
+/* Donate button: a soft green glow that drifts around the button, stronger on hover. */
+@keyframes donate-glow {
+  0%,
+  100% {
+    box-shadow:
+      -3px -2px 10px 0 rgb(76 160 92 / 0.28),
+      3px 2px 12px 0 rgb(132 196 118 / 0.18);
+  }
+  25% {
+    box-shadow:
+      3px -2px 11px 0 rgb(76 160 92 / 0.32),
+      -3px 2px 12px 0 rgb(132 196 118 / 0.2);
+  }
+  50% {
+    box-shadow:
+      3px 2px 12px 1px rgb(76 160 92 / 0.3),
+      -3px -2px 10px 0 rgb(132 196 118 / 0.18);
+  }
+  75% {
+    box-shadow:
+      -3px 2px 11px 0 rgb(76 160 92 / 0.32),
+      3px -2px 12px 0 rgb(132 196 118 / 0.2);
+  }
+}
+
+@keyframes donate-glow-strong {
+  0%,
+  100% {
+    box-shadow:
+      -4px -3px 16px 1px rgb(76 160 92 / 0.5),
+      4px 3px 20px 1px rgb(132 196 118 / 0.35);
+  }
+  25% {
+    box-shadow:
+      4px -3px 18px 1px rgb(76 160 92 / 0.55),
+      -4px 3px 20px 1px rgb(132 196 118 / 0.38);
+  }
+  50% {
+    box-shadow:
+      4px 3px 20px 2px rgb(76 160 92 / 0.52),
+      -4px -3px 16px 1px rgb(132 196 118 / 0.35);
+  }
+  75% {
+    box-shadow:
+      -4px 3px 18px 1px rgb(76 160 92 / 0.55),
+      4px -3px 20px 1px rgb(132 196 118 / 0.38);
+  }
+}
+
+@keyframes donate-sheen {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.donate-glow {
+  border-color: rgb(76 160 92 / 0.45);
+  background-image: linear-gradient(110deg, #f1f6ea 0%, #e2f1df 50%, #f1f6ea 100%);
+  background-size: 220% 100%;
+  animation:
+    donate-glow 4.5s linear infinite,
+    donate-sheen 6s ease-in-out infinite;
+}
+
+.donate-glow:hover {
+  color: #1f5b2c;
+  border-color: rgb(76 160 92 / 0.7);
+  background-image: linear-gradient(110deg, #e6f3e2 0%, #cfe9cb 50%, #e6f3e2 100%);
+  animation:
+    donate-glow-strong 2.8s linear infinite,
+    donate-sheen 3.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .donate-glow,
+  .donate-glow:hover {
+    animation: none;
+    box-shadow: 0 0 12px 1px rgb(76 160 92 / 0.3);
+  }
+}
