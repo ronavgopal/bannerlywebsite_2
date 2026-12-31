@@ -4,7 +4,7 @@ import { Icon } from "basehub/react-icon";
 
 /** Every styled button grows a little on hover and settles back when pressed. */
 const hoverGrow =
-  "transition-[transform,background-color,border-color,color,box-shadow] duration-200 ease-out hover:scale-[1.04] active:scale-[0.97] motion-reduce:transition-none motion-reduce:hover:scale-100";
+  "transition-[scale,background-color,border-color,color,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] active:duration-150 hover:scale-[1.04] active:scale-[0.97] backface-hidden motion-reduce:transition-none motion-reduce:hover:scale-100";
 
 export const $button = cva(
   "gap-1 font-normal shrink-0 rounded-full ring-control focus-visible:ring-2 outline-hidden outline-0",
