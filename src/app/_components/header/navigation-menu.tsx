@@ -146,6 +146,10 @@ function NavigationMenuLinkWithMenu({ _title, href, sublinks }: HeaderLiksFragme
   );
 }
 
+/** A soft green on hover for the Donate button. */
+const donateHover =
+  "transition-[background-color,border-color,color,box-shadow] duration-200 ease-out hover:bg-[#E4F2E3]! hover:border-[#9CCB9F]! hover:text-[#1F5B2C]! hover:shadow-[0_0_0_3px_rgba(76,160,92,0.16)]";
+
 export function DesktopMenu({ navbar, rightCtas }: HeaderFragment) {
   return (
     <>
@@ -153,7 +157,12 @@ export function DesktopMenu({ navbar, rightCtas }: HeaderFragment) {
       <div className="hidden items-center gap-2 justify-self-end lg:flex">
         {rightCtas.items.map((cta) => {
           return (
-            <ButtonLink key={cta._id} className="px-3.5!" href={cta.href} intent={cta.type}>
+            <ButtonLink
+              key={cta._id}
+              className={clsx("px-3.5!", cta._id === "donate" && donateHover)}
+              href={cta.href}
+              intent={cta.type}
+            >
               {cta.label}
             </ButtonLink>
           );
@@ -177,7 +186,7 @@ export function MobileMenu({ navbar, rightCtas }: HeaderFragment) {
         {rightCtas.items.map((cta) => (
           <ButtonLink
             key={cta._id}
-            className="px-2.5! whitespace-nowrap"
+            className={clsx("px-2.5! whitespace-nowrap", cta._id === "donate" && donateHover)}
             href={cta.href}
             intent={cta.type}
             size="md"

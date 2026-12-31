@@ -11,7 +11,9 @@ export const site = {
   tagline: "Every cause deserves a banner",
   description:
     "Bannerly pairs small nonprofits with student volunteer designers and marketers to create free social media and web content that reaches the people they serve.",
-  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "",
+  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "contact@bannerly.org",
+  /** IRS Employer Identification Number. */
+  ein: "43-3127758",
   /** Link to the donation page on Zeffy, Givebutter or Stripe. */
   donateUrl: process.env.NEXT_PUBLIC_DONATE_URL ?? "",
   /** Comma-separated "Label|https://url" pairs, e.g. "Instagram|https://instagram.com/bannerly". */

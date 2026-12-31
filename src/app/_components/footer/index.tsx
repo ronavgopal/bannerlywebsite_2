@@ -22,6 +22,12 @@ export function Footer() {
             <p className="text-text-tertiary">
               {site.tagline}. A New Jersey 501(c)(3) nonprofit organization.
             </p>
+            <div className="text-text-tertiary flex flex-col gap-1 text-sm">
+              <a className="hover:text-accent-500 w-fit" href={`mailto:${site.contactEmail}`}>
+                {site.contactEmail}
+              </a>
+              <p>EIN: {site.ein}</p>
+            </div>
           </div>
           <nav aria-label="Footer" className="grid grid-cols-2 gap-x-10 gap-y-3 sm:grid-cols-3">
             {footerLinks.map(({ label, href }) => (
@@ -42,13 +48,6 @@ export function Footer() {
             All rights reserved.
           </p>
           <ul className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            {site.contactEmail ? (
-              <li>
-                <a className="hover:text-accent-500" href={`mailto:${site.contactEmail}`}>
-                  {site.contactEmail}
-                </a>
-              </li>
-            ) : null}
             {site.socialLinks.map((link) => (
               <li key={link.url}>
                 <a
